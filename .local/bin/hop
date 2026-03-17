@@ -1,0 +1,133 @@
+#! /bin/fish
+
+set -l options 'h/help' 'v/verbose' 'q/quiet' 'backup-dir='
+
+argparse -n hop $options -- $argv
+or return
+
+if set -ql _flag_help
+    echo "hop - HOme backuP"
+    echo "USAGE"
+    echo "  hop [options] <command> [args]"
+    echo "OPTIONS"
+    echo "  --backup-dir=<dir>"
+    echo "      Use <dir> as the backup directory"
+    echo "      Default: \$HOME/.hop"
+    echo "  -v, --verbose"
+    echo "      Emit files added or synced"
+    echo "  -q, --quiet"
+    echo "      Don't emit error messages"
+    echo "  -h, --help"
+    echo "      Print this help message"
+    echo "COMMANDS"
+    echo "  add [files]"
+    echo "      Add files to the backup directory"
+    echo "  sync"
+    echo "      Sync the files in the backup directory"
+    echo "  ls"
+    echo "      List the files in the backup directory"
+    echo "SPECIAL USAGE"
+    echo "  hop (with no arguments)"
+    echo "      Equivalent to 'hop sync -v'"
+    exit 0
+end
+
+set -l backup_dir $HOME/.hop
+if set -ql _flag_backup_dir
+    set backup_dir (realpath $_flag_backup_dir)
+end
+
+function hop_sync --no-scope-shadowing
+    if not test -e $backup_dir
+        return
+    end
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    if test (count $backup_files) = 0
+        return
+    end
+    for file_backup_path in (realpath $backup_files)
+        set -l file_real_path $HOME/(realpath --relative-to $backup_dir $file_backup_path)
+        if not test -e $file_real_path
+            if not set -ql _flag_quiet
+                echo "hop: skipping backup file with no real file: $file_backup_path"
+            end
+            continue
+        end
+        if not cmp --silent $file_real_path $file_backup_path
+            if not set -ql _flag_quiet; and set -ql _flag_verbose
+                echo "hop: syncing $file_backup_path from $file_real_path"
+            end
+            cp -r $file_real_path $file_backup_path
+        end
+    end
+end
+
+if not set -ql argv[1]
+    set -l _flag_verbose 1
+    hop_sync
+    exit 0
+end
+
+if test $argv[1] = "add"
+    for file in $argv[2..]
+        set -l file_real_path (realpath $file)
+        if not string match -q -- "$HOME/*" $file_real_path
+            if not set -ql _flag_quiet
+                echo "hop: skipping file not in \$HOME: $file"
+            end
+            continue
+        end
+        if string match -q -- $file_real_path $backup_dir
+            if not set -ql _flag_quiet
+                echo "hop: skipping the backup directory: $file"
+            end
+            continue
+        end
+        if string match -q -- "$file_real_path*" $backup_dir
+            if not set -ql _flag_quiet
+                echo "hop: skipping directory that contains the backup directory: $file"
+            end
+            continue
+        end
+        if string match -q -- "$backup_dir*" $file_real_path
+            if not set -ql _flag_quiet
+                echo "hop: skipping file that is already in the backup directory: $file"
+            end
+            continue
+        end
+        set -l file_backup_path $backup_dir/(realpath --relative-to $HOME $file_real_path)
+        if not set -ql _flag_quiet; and set -ql _flag_verbose
+            echo "hop: backing up $file to $file_backup_path"
+        end
+        mkdir -p (path dirname $file_backup_path)
+        cp -r $file_real_path $file_backup_path
+    end
+    exit 0
+end
+
+if test $argv[1] = "sync"
+    hop_sync
+    exit 0
+end
+
+if test $argv[1] = "ls"
+    if not test -e $backup_dir
+        return
+    end
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git*" -print0 | string split0)
+    if test (count $backup_files) = 0
+        return
+    end
+    for file_backup_path in (realpath $backup_files)
+        echo (realpath --relative-to $backup_dir $file_backup_path)
+    end
+    exit 0
+end
+
+if not set -ql _flag_quiet
+    echo "hop: unknown command: $argv[1]"
+end
+exit 1
+
+
+

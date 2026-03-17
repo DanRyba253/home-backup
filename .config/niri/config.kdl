@@ -1,0 +1,195 @@
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+        }
+
+        numlock
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+layout {
+    gaps 10
+
+    center-focused-column "never"
+
+    preset-column-widths {
+        proportion 0.5
+        proportion 1.0
+    }
+
+    preset-window-heights {
+        proportion 0.5
+        proportion 1.0
+    }
+
+    default-column-width { proportion 1.0; }
+
+    focus-ring {
+        width 3
+        active-color "#227dbd"
+        urgent-color "#9b0000"
+    }
+
+    border {
+        off
+    }
+
+    tab-indicator {
+        place-within-column
+        length total-proportion=1.0
+        gaps-between-tabs 5
+        active-color "#181818"
+        width 5
+    }
+}
+
+output "eDP-1" {
+    variable-refresh-rate on-demand=true
+}
+
+spawn-at-startup "waybar"
+spawn-at-startup "mako"
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-sh-at-startup "swaybg --image $HOME/.local/share/wallpapers/mountains.jpg"
+spawn-at-startup "swayidle"
+spawn-at-startup "swaylock"
+spawn-sh-at-startup "udiskie --smart-tray --file-manager=xdg-open"
+spawn-sh-at-startup "clipse -listen"
+spawn-sh-at-startup "wl-clip-persist --clipboard regular"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+prefer-no-csd
+
+screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
+
+window-rule {
+    geometry-corner-radius 5
+    clip-to-geometry true
+    draw-border-with-background false
+}
+
+window-rule {
+    match title="fsel"
+    open-floating true
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    // Mod+D hotkey-overlay-title="Open the App Launcher: fsel" { spawn-sh "kitty --title=fsel -e fsel"; }
+    Mod+D hotkey-overlay-title="Open the App Launcher: rofi" { spawn "rofi" "-show" "drun"; }
+    Mod+A hotkey-overlay-title="Open the Window Picker: rofi" {spawn "rofi" "-show" "window"; }
+    Mod+Q hotkey-overlay-title="Open the Logout Menu: wlogout" { spawn "wlogout"; }
+    Mod+B hotkey-overlay-title="Open the Browser: zen" { spawn "zen-browser"; }
+    Mod+Shift+B hotkey-overlay-title="Open the Bluetooth Mananger: bluetui" { spawn-sh "kitty -e bluetui"; }
+    Mod+Shift+W hotkey-overlay-title="Open the Wifi Mananger: impala" { spawn-sh "kitty -e impala"; }
+    Mod+Shift+S hotkey-overlay-title="Open the Sound Mixer: wiremix" { spawn-sh "kitty -e wiremix --tab output"; }
+    Mod+H hotkey-overlay-title="Open the Clipboard Manager: clipse" { spawn-sh "kitty -e clipse"; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
+
+    Mod+O repeat=false { toggle-overview; }
+
+    Mod+C repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-or-workspace-down; }
+    Mod+Up    { focus-window-or-workspace-up; }
+    Mod+Right { focus-column-right; }
+
+    Mod+Ctrl+Left  { consume-or-expel-window-left; }
+    Mod+Ctrl+Down  { move-window-down-or-to-workspace-down; }
+    Mod+Ctrl+Up    { move-window-up-or-to-workspace-up; }
+    Mod+Ctrl+Right { consume-or-expel-window-right; }
+
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Down { move-column-to-workspace-down; }
+    Mod+Shift+Up   { move-column-to-workspace-up; }
+
+    Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
+    Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Ctrl+1 { move-window-to-workspace 1; }
+    Mod+Ctrl+2 { move-window-to-workspace 2; }
+    Mod+Ctrl+3 { move-window-to-workspace 3; }
+    Mod+Ctrl+4 { move-window-to-workspace 4; }
+    Mod+Ctrl+5 { move-window-to-workspace 5; }
+    Mod+Ctrl+6 { move-window-to-workspace 6; }
+    Mod+Ctrl+7 { move-window-to-workspace 7; }
+    Mod+Ctrl+8 { move-window-to-workspace 8; }
+    Mod+Ctrl+9 { move-window-to-workspace 9; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+F { fullscreen-window; }
+
+    Mod+Minus { set-column-width "-5"; }
+    Mod+Equal { set-column-width "+5"; }
+    Mod+KP_Subtract { set-column-width "-5"; }
+    Mod+KP_Add { set-column-width "+5"; }
+
+    Mod+Shift+Minus { set-window-height "-5"; }
+    Mod+Shift+Equal { set-window-height "+5"; }
+    Mod+Shift+KP_Subtract { set-window-height "-5"; }
+    Mod+Shift+KP_Add { set-window-height "+5"; }
+
+    Mod+Space       { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
+
+    Mod+W { toggle-column-tabbed-display; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
