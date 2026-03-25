@@ -1,6 +1,6 @@
 #! /bin/fish
 
-set -l options 'h/help' 'v/verbose' 'q/quiet' 'f/force' 'r/realpath' 'n/no-sync' 'backup-dir='
+set -l options 'h/help' 'v/verbose' 'q/quiet' 'f/force' 'r/realpath' 'n/no-sync' 'd/diff' 'backup-dir='
 
 argparse -n hop $options -- $argv
 or return
@@ -19,10 +19,12 @@ if set -ql _flag_help
     echo "      Don't emit error messages"
     echo "  -f, --force"
     echo "      When using 'install', don't prompt for confirmation on file overwrite"
+    echo "  -d, --diff"
+    echo "      When using 'info', skip files that are in sync"
     echo "  -r, --realpath"
-    echo "      When using 'ls', print full paths instead of relative to backup directory"
+    echo "      When using 'ls' or 'info', print full paths instead of relative to backup directory"
     echo "  -n, --no-sync"
-    echo "      When using 'ls', don't skip files in no-sync directories"
+    echo "      When using 'ls', do not skip files in no-sync directories"
     echo "  -h, --help"
     echo "      Print this help message"
     echo "COMMANDS"
@@ -34,6 +36,8 @@ if set -ql _flag_help
     echo "  install"
     echo "      Install backup files into \$HOME"
     echo "      Except for files in no-sync directories and .git"
+    echo "  info"
+    echo "      Print information about the backup files"
     echo "  ls"
     echo "      List the files in the backup directory"
     echo "  dir"
@@ -193,6 +197,49 @@ if test $argv[1] = "install"
             end
             cp -r $backup_files[$i] $file_real_path
         end
+    end
+    exit 0
+end
+
+if test $argv[1] = "info"
+    set -l GREEN '\033[32m'
+    set -l YELLOW '\033[33m'
+    set -l RED '\033[31m'
+    set -l RESET '\033[0m'
+    set -l BOLD '\033[1m'
+
+    if not test -e $backup_dir
+        return
+    end
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    if test (count $backup_files) = 0
+        return
+    end
+    set -l backup_paths_relative (realpath --relative-to $backup_dir $backup_files)
+    set -l backup_files_show $backup_files
+    if not set -ql _flag_realpath
+        set backup_files_show $backup_paths_relative
+    end
+    set -l max_len 0
+    for backup_file in $backup_files_show
+        set -l len (string length $backup_file)
+        if test $len -gt $max_len
+            set max_len $len
+        end
+    end
+    echo -e "$BOLD"(string pad --right --width (math "$max_len+8") "FILE")STATUS"$RESET"
+    for i in (seq (count $backup_files))
+        if not test -e $HOME/$backup_paths_relative[$i]
+            set stat "$RED"missing"$RESET"
+        else if not cmp --silent $HOME/$backup_paths_relative[$i] $backup_files[$i]
+            set stat "$YELLOW"out of sync"$RESET"
+        else
+            set stat "$GREEN"in sync"$RESET"
+            if set -ql _flag_diff
+                continue
+            end
+        end
+        echo -e (string pad --right --width (math "$max_len+8") $backup_files_show[$i])"$stat"
     end
     exit 0
 end
