@@ -14,7 +14,7 @@ if set -ql _flag_help
     echo "      Use <dir> as the backup directory"
     echo "      Default: \$HOP_BACKUP or \$HOME/.hop"
     echo "  -v, --verbose"
-    echo "      Emit files added or synced"
+    echo "      Emit files added, synced or installed"
     echo "  -q, --quiet"
     echo "      Don't emit error messages"
     echo "  -f, --force"
@@ -30,8 +30,10 @@ if set -ql _flag_help
     echo "      Add files to the backup directory"
     echo "  sync"
     echo "      Sync the files in the backup directory"
+    echo "      Except for files in no-sync directories and .git"
     echo "  install"
     echo "      Install backup files into \$HOME"
+    echo "      Except for files in no-sync directories and .git"
     echo "  ls"
     echo "      List the files in the backup directory"
     echo "  dir"
@@ -204,6 +206,3 @@ if not set -ql _flag_quiet
     echo "hop: unknown command: $argv[1]"
 end
 exit 1
-
-
-
