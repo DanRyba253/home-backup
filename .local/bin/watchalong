@@ -35,13 +35,6 @@ function watchalong_script
         return 1
     end
 
-    # yt-dlp --cookies=/home/dani/.local/share/cookies-youtube.txt \
-    #        --remote-components ejs:github \
-    #        --download-sections "*$_flag_start-inf" \
-    #        --downloader ffmpeg -f "bv*+ba/b" \
-    #        "$argv[2]" \
-    #        -o - | mpv --input-ipc-server=$_flag_socket - &
-
     mpv --ytdl-raw-options=cookies=/home/dani/.local/share/cookies-youtube.txt --input-ipc-server=$_flag_socket "$argv[2]" &
 
     while true
@@ -61,35 +54,3 @@ function watchalong_script
 end
 
 watchalong_script $argv
-
-# argparse -n "watchalong" --min-args 2 --max-args 2 'sub-file=' 'socket=' -- $argv
-# or return
-#
-# if set -q _flag_sub_file
-#     set main_flags "--sub-file=$_flag_sub_file"
-# else
-#     set main_flags ""
-# end
-#
-# if not set -q _flag_socket
-#     set _flag_socket "/tmp/watchalong-ipc"
-# end
-#
-# mpv $argv[2] --input-ipc-server=$_flag_socket > /dev/null &
-#
-# mpv $argv[1] $main_flags --script-opts=sync-socket=$_flag_socket > /dev/null &
-#
-# while true
-#     set window_id (niri msg -j windows | jq ".[] | select(.pid==$last_pid) .id")
-#     if test -n "$window_id"
-#         break
-#     end
-#     sleep 0.5
-# end
-#
-# niri msg action toggle-window-floating --id=$window_id
-# niri msg action set-window-width 30% --id=$window_id
-# niri msg action set-window-height 30% --id=$window_id
-# niri msg action move-floating-window -x 70% -y 0 --id=$window_id
-#
-#
