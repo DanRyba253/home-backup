@@ -1,6 +1,6 @@
 #! /bin/fish
 
-set -l options 'h/help' 'v/verbose' 'q/quiet' 'f/force' 'backup-dir='
+set -l options 'h/help' 'v/verbose' 'q/quiet' 'f/force' 'r/realpath' 'n/no-sync' 'backup-dir='
 
 argparse -n hop $options -- $argv
 or return
@@ -12,13 +12,17 @@ if set -ql _flag_help
     echo "OPTIONS"
     echo "  --backup-dir=<dir>"
     echo "      Use <dir> as the backup directory"
-    echo "      Default: \$HOME/.hop"
+    echo "      Default: \$HOP_BACKUP or \$HOME/.hop"
     echo "  -v, --verbose"
     echo "      Emit files added or synced"
     echo "  -q, --quiet"
     echo "      Don't emit error messages"
     echo "  -f, --force"
     echo "      When using 'install', don't prompt for confirmation on file overwrite"
+    echo "  -r, --realpath"
+    echo "      When using 'ls', print full paths instead of relative to backup directory"
+    echo "  -n, --no-sync"
+    echo "      When using 'ls', don't skip files in no-sync directories"
     echo "  -h, --help"
     echo "      Print this help message"
     echo "COMMANDS"
@@ -30,6 +34,8 @@ if set -ql _flag_help
     echo "      Install backup files into \$HOME"
     echo "  ls"
     echo "      List the files in the backup directory"
+    echo "  dir"
+    echo "      Print the backup directory"
     echo "SPECIAL USAGE"
     echo "  hop (with no arguments)"
     echo "      Equivalent to 'hop sync -v'"
@@ -37,6 +43,9 @@ if set -ql _flag_help
 end
 
 set -l backup_dir $HOME/.hop
+if set -q HOP_BACKUP
+    set backup_dir $HOP_BACKUP
+end
 if set -ql _flag_backup_dir
     set backup_dir (realpath $_flag_backup_dir)
 end
@@ -49,19 +58,20 @@ function hop_sync --no-scope-shadowing
     if test (count $backup_files) = 0
         return
     end
-    for file_backup_path in (realpath $backup_files)
-        set -l file_real_path $HOME/(realpath --relative-to $backup_dir $file_backup_path)
+    set -l backup_paths_relative (realpath --relative-to $backup_dir $backup_files)
+    for i in (seq (count $backup_files))
+        set -l file_real_path $HOME/$backup_paths_relative[$i]
         if not test -e $file_real_path
             if not set -ql _flag_quiet
-                echo "hop: skipping backup file with no real file: $file_backup_path"
+                echo "hop: skipping backup file with no real file: $backup_files[$i]"
             end
             continue
         end
-        if not cmp --silent $file_real_path $file_backup_path
+        if not cmp --silent $file_real_path $backup_files[$i]
             if not set -ql _flag_quiet; and set -ql _flag_verbose
-                echo "hop: syncing $file_backup_path from $file_real_path"
+                echo "hop: syncing $backup_files[$i] from $file_real_path"
             end
-            cp -r $file_real_path $file_backup_path
+            cp -r $file_real_path $backup_files[$i]
         end
     end
 end
@@ -73,38 +83,42 @@ if not set -ql argv[1]
 end
 
 if test $argv[1] = "add"
-    for file in $argv[2..]
-        set -l file_real_path (realpath $file)
-        if not string match -q -- "$HOME/*" $file_real_path
+    set -l files $argv[2..]
+    set -l real_paths (realpath $files)
+    set -l real_paths_relative (realpath --relative-to $HOME $real_paths)
+    set -l real_paths_relative_dir (path dirname $real_paths_relative)
+    for i in (seq (count $files))
+        if not string match -q -- "$HOME/*" $real_paths[$i]
             if not set -ql _flag_quiet
-                echo "hop: skipping file not in \$HOME: $file"
+                echo "hop: skipping file not in \$HOME: $files[$i]"
             end
             continue
         end
-        if string match -q -- $file_real_path $backup_dir
+        if string match -q -- $real_paths[$i] $backup_dir
             if not set -ql _flag_quiet
-                echo "hop: skipping the backup directory: $file"
+                echo "hop: skipping the backup directory: $files[$i]"
             end
             continue
         end
-        if string match -q -- "$file_real_path*" $backup_dir
+        if string match -q -- "$real_paths[$i]*" $backup_dir
             if not set -ql _flag_quiet
-                echo "hop: skipping directory that contains the backup directory: $file"
+                echo "hop: skipping directory that contains the backup directory: $files[$i]"
             end
             continue
         end
-        if string match -q -- "$backup_dir*" $file_real_path
+        if string match -q -- "$backup_dir*" $real_paths[$i]
             if not set -ql _flag_quiet
-                echo "hop: skipping file that is already in the backup directory: $file"
+                echo "hop: skipping file that is already in the backup directory: $files[$i]"
             end
             continue
         end
-        set -l file_backup_path $backup_dir/(realpath --relative-to $HOME $file_real_path)
+        set -l file_backup_path $backup_dir/$real_paths_relative[$i]
+        set -l file_backup_dir $backup_dir/$real_paths_relative_dir[$i]
         if not set -ql _flag_quiet; and set -ql _flag_verbose
-            echo "hop: backing up $file to $file_backup_path"
+            echo "hop: backing up $files[$i] to $file_backup_path"
         end
-        mkdir -p (path dirname $file_backup_path)
-        cp -r $file_real_path $file_backup_path
+        mkdir -p $file_backup_dir
+        cp -r $real_paths[$i] $file_backup_path
     end
     exit 0
 end
@@ -118,12 +132,19 @@ if test $argv[1] = "ls"
     if not test -e $backup_dir
         return
     end
-    set -l backup_files (find $backup_dir -type f -not -path "*/.git*" -print0 | string split0)
+    if set -ql _flag_no_sync
+        set backup_files (find $backup_dir -type f -not -path "*/.git*" -print0 | string split0)
+    else
+        set backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    end
     if test (count $backup_files) = 0
         return
     end
-    for file_backup_path in (realpath $backup_files)
-        echo (realpath --relative-to $backup_dir $file_backup_path)
+    if not set -ql _flag_realpath
+        set backup_files (realpath --relative-to $backup_dir $backup_files)
+    end
+    for file_backup_path in $backup_files
+        echo $file_backup_path
     end
     exit 0
 end
@@ -136,40 +157,46 @@ if test $argv[1] = "install"
     if test (count $backup_files) = 0
         return
     end
-    for file_backup_path in (realpath $backup_files)
-        set -l file_real_path $HOME/(realpath --relative-to $backup_dir $file_backup_path)
+    set -l backup_paths_relative (realpath --relative-to $backup_dir $backup_files)
+    for i in (seq (count $backup_files))
+        set -l file_real_path $HOME/$backup_paths_relative[$i]
         set -e overwrite
         set -e end_install
-        if test -e $file_real_path; and not set -ql _flag_force
-            while true
-                read -l -P "hop: $file_real_path already exists. Overwrite? [y/N]: " confirm
-                if test $status -ne 0
-                    set end_install
-                    break
-                end
-                switch $confirm
-                    case Y y
-                        set overwrite
+        if not cmp --silent $file_real_path $backup_files[$i]
+            if test -e $file_real_path; and not set -ql _flag_force
+                while true
+                    read -l -P "hop: $file_real_path already exists. Overwrite? [y/N]: " confirm
+                    if test $status -ne 0
+                        set end_install
                         break
-                    case N n ''
-                        break
+                    end
+                    switch $confirm
+                        case Y y
+                            set overwrite
+                            break
+                        case N n ''
+                            break
+                    end
+                    echo "Unrecognized input: $confirm. Please enter 'y' or 'n'"
                 end
-                echo "Unrecognized input: $confirm. Please enter 'y' or 'n'"
+                if set -q end_install
+                    exit 1
+                end
+                if not set -q overwrite
+                    continue
+                end
             end
-            if set -q end_install
-                exit 1
-            end
-            if not set -q overwrite
-                continue
-            end
-        end
-        if not cmp --silent $file_real_path $file_backup_path
             if not set -ql _flag_quiet; and set -ql _flag_verbose
-                echo "hop: installing $file_backup_path to $file_real_path"
+                echo "hop: installing $backup_files[$i] to $file_real_path"
             end
-            cp -r $file_backup_path $file_real_path
+            cp -r $backup_files[$i] $file_real_path
         end
     end
+    exit 0
+end
+
+if test $argv[1] = "dir"
+    echo $backup_dir
     exit 0
 end
 
