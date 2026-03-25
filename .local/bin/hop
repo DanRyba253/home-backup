@@ -32,10 +32,10 @@ if set -ql _flag_help
     echo "      Add files to the backup directory"
     echo "  sync"
     echo "      Sync the files in the backup directory"
-    echo "      Except for files in no-sync directories and .git"
+    echo "      Except for files in 'ignore' directories and .git"
     echo "  install"
     echo "      Install backup files into \$HOME"
-    echo "      Except for files in no-sync directories and .git"
+    echo "      Except for files in 'ignore' directories and .git"
     echo "  ls"
     echo "      Print information about the backup files"
     echo "  dir"
@@ -58,7 +58,7 @@ function hop_sync --no-scope-shadowing
     if not test -e $backup_dir
         return
     end
-    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/ignore/*" -not -path "$backup_dir/*/ignore/*" -print0 | string split0)
     if test (count $backup_files) = 0
         return
     end
@@ -136,7 +136,7 @@ if test $argv[1] = "install"
     if not test -e $backup_dir
         return
     end
-    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/ignore/*" -not -path "$backup_dir/*/ignore/*" -print0 | string split0)
     if test (count $backup_files) = 0
         return
     end
@@ -188,7 +188,7 @@ if test $argv[1] = "ls"
     if not test -e $backup_dir
         return
     end
-    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/no-sync/*" -not -path "$backup_dir/*/no-sync/*" -print0 | string split0)
+    set -l backup_files (find $backup_dir -type f -not -path "*/.git/*" -not -path "$backup_dir/ignore/*" -not -path "$backup_dir/*/ignore/*" -print0 | string split0)
     if test (count $backup_files) = 0
         return
     end
