@@ -1,3 +1,4 @@
+Pacman:
 7zip
 base
 base-devel
@@ -73,6 +74,7 @@ ripgrep
 rofi
 rust
 slurp
+smartmontools
 socat
 sof-firmware
 sshfs
@@ -80,7 +82,6 @@ steam
 stress
 swaybg
 swayidle
-thunar
 timeshift
 ttf-jetbrains-mono-nerd
 udiskie
@@ -100,3 +101,24 @@ yt-dlp
 zig
 zls
 zoxide
+AUR:
+amneziavpn-bin
+amneziawg-linux
+clipse
+execstack
+exercism-bin
+hexchat
+jmtpfs
+kvkonqi
+lib32-nvidia-580xx-utils
+nvidia-580xx-dkms
+nvidia-580xx-settings
+nvidia-580xx-utils
+qt6ct-kde
+swaylock-effects
+ttf-times-new-roman
+ttf2woff
+wl-color-picker
+wlogout
+yay-bin
+zen-browser-bin
