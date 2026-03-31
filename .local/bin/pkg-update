@@ -1,0 +1,7 @@
+#! /bin/fish
+
+echo "Pacman:" > ~/.pacman-pkgs
+pacman -Qnqe >> ~/.pacman-pkgs
+echo "AUR:" >> ~/.pacman-pkgs
+pacman -Qmqe >> ~/.pacman-pkgs
+
