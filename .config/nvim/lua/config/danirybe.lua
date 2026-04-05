@@ -142,8 +142,3 @@ vim.lsp.enable({'vtsls', 'vue_ls'})
 -- qml lsp
 vim.lsp.config('qmlls', {})
 
---markdown
-require('render-markdown').setup({
-    completions = { lsp = { enabled = true } },
-})
-
