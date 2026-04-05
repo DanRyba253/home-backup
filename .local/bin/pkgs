@@ -1,0 +1,6 @@
+#! /bin/fish
+echo "Pacman:"
+pacman -Qnqe
+echo "AUR:"
+pacman -Qmqe
+
