@@ -177,7 +177,7 @@ vim.lsp.config("tinymist", {
   root_markers = { '.git' },
   settings = {
       formatterMode = "typstyle",
-      formatterIndentSize = 2,
+      formatterIndentSize = 4,
       formatterPrintWidth = 80,
       lint = {
           enabled = true
