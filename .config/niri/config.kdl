@@ -193,3 +193,5 @@ gestures {
         off
     }
 }
+
+include "tetrio-binds.kdl"

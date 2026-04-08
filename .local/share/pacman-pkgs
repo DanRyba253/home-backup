@@ -83,7 +83,9 @@ stress
 swaybg
 swayidle
 timeshift
+tinymist
 ttf-jetbrains-mono-nerd
+typst
 udiskie
 unarchiver
 waybar
@@ -97,6 +99,7 @@ xorg-xhost
 xorg-xwayland
 xwayland-satellite
 yazi
+ydotool
 yt-dlp
 zig
 zls
@@ -116,6 +119,7 @@ nvidia-580xx-settings
 nvidia-580xx-utils
 qt6ct-kde
 swaylock-effects
+tetrio-desktop
 ttf-times-new-roman
 ttf2woff
 vivify
