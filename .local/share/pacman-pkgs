@@ -6,7 +6,9 @@ bluetui
 breeze-gtk
 brightnessctl
 btop
+chromium
 clang
+cmake
 dosfstools
 efibootmgr
 feh
@@ -84,6 +86,7 @@ swaybg
 swayidle
 timeshift
 tinymist
+tk
 ttf-jetbrains-mono-nerd
 typst
 udiskie
@@ -127,3 +130,4 @@ wl-color-picker
 wlogout
 yay-bin
 zen-browser-bin
+zvm-bin

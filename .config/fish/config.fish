@@ -30,6 +30,8 @@ set -gx EDITOR nvim
 
 set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.local/bin $HOME/.cabal/bin /home/$USER/.ghcup/bin $PATH # ghcup-env
 
+fish_add_path -a $HOME/.local/share/zvm/bin
+
 set -gx LANG en_US.utf-8
 
 set -gx LIBVA_DRIVER_NAME nvidia
