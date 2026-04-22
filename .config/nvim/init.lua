@@ -55,9 +55,6 @@ vim.diagnostic.config {
     virtual_text = false
 }
 
--- disable q:
-vim.keymap.set('n', 'q:', '<nop>')
-
 -- plugins
 vim.pack.add({
     -- neotree
@@ -103,7 +100,6 @@ vim.pack.add({
 -- treesitter parsers
 require("nvim-treesitter").install {'vim', 'regex', 'lua', 'bash', 'markdown', 'markdown_inline'}
 
-
 -- buffer manager
 require("buffer_manager").setup({
     highlight = "Normal:Normal",
@@ -121,13 +117,32 @@ vim.keymap.set('n', '<leader>e', function() vim.cmd("Neotree toggle") end)
 vim.cmd.colorscheme "catppuccin-mocha"
 
 -- lualine
-require('lualine').setup({
+function isRecording ()
+  local reg = vim.fn.reg_recording()
+  if reg == "" then return "" end
+  return "recording to " .. reg
+end
+
+lualine = require('lualine')
+
+lualine.setup({
     options = {
         icons_enabled = false,
         theme = 'auto',
         component_separators = '|',
         section_separators = '',
-    }, 
+    },
+    sections = {
+        lualine_b = {isRecording, 'branch', 'diff', 'diagnostics'},
+    }
+})
+
+vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
+    callback = function()
+        lualine.refresh({
+            place = { "statusline" },
+        })
+    end,
 })
 
 -- noice
