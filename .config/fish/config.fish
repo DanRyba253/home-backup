@@ -1,5 +1,4 @@
 if status is-interactive
-    # Commands to run in interactive sessions can go here
     set -U fish_greeting
     fish_vi_key_bindings
     if test (tty) = "/dev/tty1"
@@ -27,16 +26,13 @@ function y
 end
 
 set -gx EDITOR nvim
-
-set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.local/bin $HOME/.cabal/bin /home/$USER/.ghcup/bin $PATH # ghcup-env
-
-fish_add_path -a $HOME/.local/share/zvm/bin
-
-set -gx LANG en_US.utf-8
-
+set -gx MANPAGER 'nvim +Man!'
 set -gx LIBVA_DRIVER_NAME nvidia
 set -gx __GLX_VENDOR_LIBRARY_NAME nvidia
 set -gx AQ_DRM_DEVICES /dev/dri/card1:/dev/dri/card0
 set -gx QT_QPA_PLATFORMTHEME qt6ct
+
+fish_add_path -a $HOME/.local/bin
+fish_add_path -a $HOME/.local/share/zvm/bin
 
 zoxide init --cmd cd fish | source
