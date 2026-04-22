@@ -55,6 +55,9 @@ vim.diagnostic.config {
     virtual_text = false
 }
 
+-- disable q:
+vim.keymap.set('n', 'q:', '<nop>')
+
 -- plugins
 vim.pack.add({
     -- neotree
@@ -91,7 +94,14 @@ vim.pack.add({
     "https://github.com/folke/trouble.nvim",
     -- multipointers
     "https://github.com/mg979/vim-visual-multi", 
+    -- noice
+    "https://github.com/folke/noice.nvim",
+    -- nvim-treesitter
+    "https://github.com/nvim-treesitter/nvim-treesitter",
 })
+
+-- treesitter parsers
+require("nvim-treesitter").install {'vim', 'regex', 'lua', 'bash', 'markdown', 'markdown_inline'}
 
 
 -- buffer manager
@@ -118,6 +128,23 @@ require('lualine').setup({
         component_separators = '|',
         section_separators = '',
     }, 
+})
+
+-- noice
+require('noice').setup({
+    cmdline = {
+	view = "cmdline",
+    },
+    lsp = {
+        override = {
+            ["vim.lsp.util.convert_input_to_markdown_lines"] = true,
+            ["vim.lsp.util.stylize_markdown"] = true,
+            ["cmp.entry.get_documentation"] = true,
+        },
+    },
+    messages = {
+        view_search = "mini",
+    },
 })
 
 -- indent bankline

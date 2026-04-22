@@ -85,10 +85,9 @@ stress
 swaybg
 swayidle
 timeshift
-tinymist
 tk
+tree-sitter-cli
 ttf-jetbrains-mono-nerd
-typst
 udiskie
 unarchiver
 waybar
@@ -125,7 +124,6 @@ swaylock-effects
 tetrio-desktop
 ttf-times-new-roman
 ttf2woff
-vivify
 wl-color-picker
 wlogout
 yay-bin
