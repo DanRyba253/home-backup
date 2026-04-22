@@ -133,7 +133,7 @@ lualine.setup({
         section_separators = '',
     },
     sections = {
-        lualine_b = {isRecording, 'branch', 'diff', 'diagnostics'},
+        lualine_x = {isRecording, 'encoding', 'filetype'},
     }
 })
 
