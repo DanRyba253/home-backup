@@ -19,6 +19,7 @@ vim.o.smartcase = true
 vim.wo.signcolumn = "yes"
 vim.o.termguicolors = true
 vim.opt.colorcolumn = "80"
+vim.opt.fillchars = { eob = " " }
 
 -- better pasting
 vim.keymap.set("x", "p", function() return 'pgv"' .. vim.v.register .. "y" end, { remap = false, expr = true })
