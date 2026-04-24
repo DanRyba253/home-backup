@@ -163,7 +163,7 @@ require("lualine").setup({
 -- noice
 require('noice').setup({
     cmdline = {
-	view = "cmdline",
+        view = "cmdline",
     },
     lsp = {
         override = {
@@ -178,9 +178,10 @@ require('noice').setup({
     routes = {
         {
             filter = {
-                event = "notify",
-                any = {
-                    { find = "Recording" },
+                error = false,
+                warning = false,
+                ["not"] = {
+                    event = "cmdline",
                 },
             },
             opts = { skip = true },
@@ -241,18 +242,10 @@ vim.api.nvim_create_autocmd('BufWritePre',{
 })
 
 -- python lsp
-vim.lsp.config('pyright', {
-    handlers = {
-        ['$/progress'] = function() end,
-    },
-})
 vim.lsp.enable('pyright')
 
 -- lua lsp
 vim.lsp.config('lua_ls', {
-    handlers = {
-        ['$/progress'] = function() end,
-    },
     on_init = function(client)
         if client.workspace_folders then
             local path = client.workspace_folders[1].name
