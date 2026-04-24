@@ -72,7 +72,7 @@ vim.pack.add({
     "https://github.com/hrsh7th/cmp-path",
     "https://github.com/hrsh7th/cmp-nvim-lsp",
     -- nvim-lspconfig
-    "https://github.com/neovim/nvim-lspconfig", 
+    "https://github.com/neovim/nvim-lspconfig",
     -- lualine
     "https://github.com/nvim-lualine/lualine.nvim",
     -- buffer_manager
@@ -86,19 +86,23 @@ vim.pack.add({
     -- autopairs
     "https://github.com/windwp/nvim-autopairs",
     -- surround
-    "https://github.com/kylechui/nvim-surround", 
+    "https://github.com/kylechui/nvim-surround",
     -- trouble
     "https://github.com/folke/trouble.nvim",
     -- multipointers
-    "https://github.com/mg979/vim-visual-multi", 
+    "https://github.com/mg979/vim-visual-multi",
     -- noice
     "https://github.com/folke/noice.nvim",
-    -- nvim-treesitter
-    "https://github.com/nvim-treesitter/nvim-treesitter",
+    -- nvim-recorder
+    "https://github.com/DanRyba253/nvim-recorder",
+    -- tree-sitter-manager
+    "https://github.com/romus204/tree-sitter-manager.nvim",
 })
 
--- treesitter parsers
-require("nvim-treesitter").install {'vim', 'regex', 'lua', 'bash', 'markdown', 'markdown_inline'}
+-- tree-sitter-manager
+require("tree-sitter-manager").setup({
+  ensure_installed = {"zig", "python", "regex", "bash"},
+})
 
 -- buffer manager
 require("buffer_manager").setup({
@@ -116,33 +120,44 @@ vim.keymap.set('n', '<leader>e', function() vim.cmd("Neotree toggle") end)
 -- theme
 vim.cmd.colorscheme "catppuccin-mocha"
 
+-- nvim-recorder
+local recorder = require("recorder")
+recorder.setup({
+    slots = {'a'},
+    lessNotifications = true,
+})
+
 -- lualine
-function isRecording ()
-  local reg = vim.fn.reg_recording()
-  if reg == "" then return "" end
-  return "recording to " .. reg
+local function recStatus()
+    return recorder.recordingStatus():sub(1, -5)
 end
 
-lualine = require('lualine')
-
-lualine.setup({
+require("lualine").setup({
     options = {
         icons_enabled = false,
         theme = 'auto',
         component_separators = '|',
         section_separators = '',
+        refresh = {
+            events = {
+                'WinEnter',
+                'BufEnter',
+                'BufWritePost',
+                'SessionLoadPost',
+                'FileChangedShellPost',
+                'VimResized',
+                'Filetype',
+                'CursorMoved',
+                'CursorMovedI',
+                'ModeChanged',
+                'RecordingEnter',
+                'RecordingLeave',
+            },
+        },
     },
     sections = {
-        lualine_x = {isRecording, 'encoding', 'filetype'},
-    }
-})
-
-vim.api.nvim_create_autocmd({ "RecordingEnter", "RecordingLeave" }, {
-    callback = function()
-        lualine.refresh({
-            place = { "statusline" },
-        })
-    end,
+        lualine_x = {recStatus, 'encoding', 'filetype'},
+    },
 })
 
 -- noice
@@ -159,6 +174,17 @@ require('noice').setup({
     },
     messages = {
         view_search = "mini",
+    },
+    routes = {
+        {
+            filter = {
+                event = "notify",
+                any = {
+                    { find = "Recording" },
+                },
+            },
+            opts = { skip = true },
+        },
     },
 })
 
@@ -177,7 +203,7 @@ local cmp = require('cmp')
 cmp.setup {
     snippet = {
         expand = function(args)
-            vim.snippet.expand(args.body)     
+            vim.snippet.expand(args.body)
         end,
     },
     completion = {
@@ -196,8 +222,7 @@ cmp.setup {
     },
 }
 
--- zig LSP
-vim.lsp.enable('zls');
+-- zig lsp
 vim.lsp.config('zls', {
     settings = {
         zls = {
@@ -205,14 +230,58 @@ vim.lsp.config('zls', {
         },
     },
 })
+vim.lsp.enable('zls');
+
 vim.g.zig_fmt_autosave = 0
 vim.api.nvim_create_autocmd('BufWritePre',{
-  pattern = {"*.zig", "*.zon"},
-  callback = function(ev)
-    vim.lsp.buf.format()
-  end
+    pattern = {"*.zig", "*.zon"},
+    callback = function()
+        vim.lsp.buf.format()
+    end
 })
 
--- python LSP
+-- python lsp
+vim.lsp.config('pyright', {
+    handlers = {
+        ['$/progress'] = function() end,
+    },
+})
 vim.lsp.enable('pyright')
 
+-- lua lsp
+vim.lsp.config('lua_ls', {
+    handlers = {
+        ['$/progress'] = function() end,
+    },
+    on_init = function(client)
+        if client.workspace_folders then
+            local path = client.workspace_folders[1].name
+            if
+                path ~= vim.fn.stdpath('config')
+                and (vim.uv.fs_stat(path .. '/.luarc.json') or vim.uv.fs_stat(path .. '/.luarc.jsonc'))
+            then
+                return
+            end
+        end
+
+        client.config.settings.Lua = vim.tbl_deep_extend('force', client.config.settings.Lua, {
+            runtime = {
+                version = 'LuaJIT',
+                path = {
+                    'lua/?.lua',
+                    'lua/?/init.lua',
+                },
+            },
+            workspace = {
+                checkThirdParty = false,
+                library = {
+                    vim.env.VIMRUNTIME,
+                },
+            },
+        })
+    end,
+    settings = {
+        Lua = {},
+    },
+})
+vim.lsp.enable('lua_ls')
