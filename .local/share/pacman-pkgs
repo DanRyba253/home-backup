@@ -46,6 +46,7 @@ linux-firmware
 linux-headers
 lld
 llvm
+lua-language-server
 lua51-socket
 luarocks
 mako
