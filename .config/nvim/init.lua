@@ -128,12 +128,12 @@ vim.keymap.set({"n", "x"}, "<leader>N", function() mc.matchAddCursor(-1) end)
 vim.keymap.set({"n", "x"}, "<leader>S", function() mc.matchSkipCursor(-1) end)
 vim.keymap.set({"n", "x"}, "<leader>a", mc.addCursorOperator)
 
-local function searchVisualAddCursors(reg)
+local function searchVisualAddCursors(reg, prefix)
     local regex = vim.fn.getreg(reg)
     if not regex or regex == "" then
         return
     end
-    regex = "\\%V" .. regex .. "\\%V"
+    regex = "\\%V" .. prefix .. regex .. "\\%V"
     mc.action(function(ctx)
         local mainCursor = ctx:mainCursor()
         vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
@@ -150,8 +150,8 @@ local function searchVisualAddCursors(reg)
     end)
 end
 
-vim.keymap.set("x", "<leader>/", function() searchVisualAddCursors("/") end)
-vim.keymap.set("x", "<leader>p", function() searchVisualAddCursors('"') end)
+vim.keymap.set("x", "<leader>/", function() searchVisualAddCursors("/", "") end)
+vim.keymap.set("x", "<leader>p", function() searchVisualAddCursors('"', "\\V") end)
 
 mc.addKeymapLayer(function(layerSet)
     layerSet("n", "<esc>", function()
