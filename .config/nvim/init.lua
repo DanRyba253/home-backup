@@ -126,6 +126,7 @@ vim.keymap.set({"n", "x"}, "<leader>n", function() mc.matchAddCursor(1) end)
 vim.keymap.set({"n", "x"}, "<leader>s", function() mc.matchSkipCursor(1) end)
 vim.keymap.set({"n", "x"}, "<leader>N", function() mc.matchAddCursor(-1) end)
 vim.keymap.set({"n", "x"}, "<leader>S", function() mc.matchSkipCursor(-1) end)
+vim.keymap.set({"n", "x"}, "<leader>a", mc.addCursorOperator)
 
 local function searchVisualAddCursors(reg)
     local regex = vim.fn.getreg(reg)
@@ -232,17 +233,17 @@ require('noice').setup({
         view_search = "mini",
     },
     routes = {
-        -- {
-        --     filter = {
-        --         error = false,
-        --         warning = false,
-        --         cmdline = false,
-        --         ["not"] = {
-        --             event = "cmdline",
-        --         },
-        --     },
-        --     opts = { skip = true },
-        -- },
+        {
+            filter = {
+                error = false,
+                warning = false,
+                cmdline = false,
+                ["not"] = {
+                    event = "cmdline",
+                },
+            },
+            opts = { skip = true },
+        },
     },
 })
 
