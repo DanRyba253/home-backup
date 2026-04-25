@@ -122,10 +122,8 @@ mc.setup()
 
 vim.keymap.set({"n", "x"}, "<c-up>", function() mc.lineAddCursor(-1) end)
 vim.keymap.set({"n", "x"}, "<c-down>", function() mc.lineAddCursor(1) end)
-vim.keymap.set({"n", "x"}, "<leader>n", function() mc.matchAddCursor(1) end)
-vim.keymap.set({"n", "x"}, "<leader>s", function() mc.matchSkipCursor(1) end)
-vim.keymap.set({"n", "x"}, "<leader>N", function() mc.matchAddCursor(-1) end)
-vim.keymap.set({"n", "x"}, "<leader>S", function() mc.matchSkipCursor(-1) end)
+vim.keymap.set({"n", "x"}, "<c-n>", function() mc.matchAddCursor(1) end)
+vim.keymap.set({"n", "x"}, "<c-s>", function() mc.matchSkipCursor(1) end)
 vim.keymap.set({"n", "x"}, "<leader>a", mc.addCursorOperator)
 
 local function searchVisualAddCursors(reg, prefix)
