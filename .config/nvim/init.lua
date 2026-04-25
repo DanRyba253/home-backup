@@ -89,14 +89,16 @@ vim.pack.add({
     "https://github.com/kylechui/nvim-surround",
     -- trouble
     "https://github.com/folke/trouble.nvim",
-    -- multipointers
-    "https://github.com/mg979/vim-visual-multi",
+    -- multicursors
+    "https://github.com/jake-stewart/multicursor.nvim",
     -- noice
     "https://github.com/folke/noice.nvim",
     -- nvim-recorder
     "https://github.com/DanRyba253/nvim-recorder",
     -- tree-sitter-manager
     "https://github.com/romus204/tree-sitter-manager.nvim",
+    -- mini.align
+    "https://github.com/nvim-mini/mini.align",
 })
 
 -- tree-sitter-manager
@@ -113,6 +115,60 @@ require("buffer_manager").setup({
 })
 local ui = require("buffer_manager.ui")
 vim.keymap.set('n', '<leader><Space>', ui.toggle_quick_menu)
+
+-- multicursors
+local mc = require("multicursor-nvim")
+mc.setup()
+
+vim.keymap.set({"n", "x"}, "<c-up>", function() mc.lineAddCursor(-1) end)
+vim.keymap.set({"n", "x"}, "<c-down>", function() mc.lineAddCursor(1) end)
+vim.keymap.set({"n", "x"}, "<leader>n", function() mc.matchAddCursor(1) end)
+vim.keymap.set({"n", "x"}, "<leader>s", function() mc.matchSkipCursor(1) end)
+vim.keymap.set({"n", "x"}, "<leader>N", function() mc.matchAddCursor(-1) end)
+vim.keymap.set({"n", "x"}, "<leader>S", function() mc.matchSkipCursor(-1) end)
+
+local function searchVisualAddCursors(reg)
+    local regex = vim.fn.getreg(reg)
+    if not regex or regex == "" then
+        return
+    end
+    regex = "\\%V" .. regex .. "\\%V"
+    mc.action(function(ctx)
+        local mainCursor = ctx:mainCursor()
+        vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes("<Esc>", true, false, true), "nx", false)
+        mainCursor:setMode("n")
+        vim.fn.search(regex, "w")
+        local firstPos = vim.fn.getcurpos()
+        local pos = firstPos
+        repeat
+            mainCursor:clone():setPos({ pos[2], pos[3] })
+            vim.fn.search(regex, "w")
+            pos = vim.fn.getcurpos()
+        until firstPos[2] == pos[2] and firstPos[3] == pos[3]
+        mainCursor:delete()
+    end)
+end
+
+vim.keymap.set("x", "<leader>/", function() searchVisualAddCursors("/") end)
+vim.keymap.set("x", "<leader>p", function() searchVisualAddCursors('"') end)
+
+mc.addKeymapLayer(function(layerSet)
+    layerSet("n", "<esc>", function()
+        if not mc.cursorsEnabled() then
+            mc.enableCursors()
+        else
+            mc.clearCursors()
+        end
+    end)
+end)
+
+-- mini.align
+require('mini.align').setup({
+    mappings = {
+        start = 'ga',
+        start_with_preview = 'gA',
+    },
+})
 
 -- neotree
 vim.keymap.set('n', '<leader>e', function() vim.cmd("Neotree toggle") end)
@@ -176,16 +232,17 @@ require('noice').setup({
         view_search = "mini",
     },
     routes = {
-        {
-            filter = {
-                error = false,
-                warning = false,
-                ["not"] = {
-                    event = "cmdline",
-                },
-            },
-            opts = { skip = true },
-        },
+        -- {
+        --     filter = {
+        --         error = false,
+        --         warning = false,
+        --         cmdline = false,
+        --         ["not"] = {
+        --             event = "cmdline",
+        --         },
+        --     },
+        --     opts = { skip = true },
+        -- },
     },
 })
 
