@@ -35,4 +35,11 @@ set -gx QT_QPA_PLATFORMTHEME qt6ct
 fish_add_path -a $HOME/.local/bin
 fish_add_path -a $HOME/.local/share/zvm/bin
 
+function umu
+    begin
+        set -lx PROTONPATH GE-Proton
+        umu-run $argv
+    end
+end
+
 zoxide init --cmd cd fish | source
