@@ -65,6 +65,7 @@ spawn-at-startup "swaylock"
 spawn-sh-at-startup "udiskie --smart-tray --file-manager=xdg-open"
 spawn-sh-at-startup "clipse -listen"
 spawn-sh-at-startup "wl-clip-persist --clipboard regular"
+spawn-sh-at-startup "pactl load-module module-switch-on-connect"
 
 hotkey-overlay {
     skip-at-startup

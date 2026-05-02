@@ -75,16 +75,9 @@
 	},
 
 	"pulseaudio": {
-		"format": "{icon}  {volume:2}%",
-		"format-bluetooth": "{icon}  {volume}%",
+		"format": "{volume:2}%",
+		"format-bluetooth": "{volume}% ",
 		"format-muted": "MUTE",
-		"format-icons": {
-			"headphones": "",
-			"default": [
-				"",
-				""
-			]
-		},
 		"scroll-step": 5,
 		"on-click": "kitty -e wiremix --tab output"
 	},
