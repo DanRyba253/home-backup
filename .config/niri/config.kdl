@@ -17,7 +17,7 @@ input {
 }
 
 layout {
-    gaps 10
+    gaps 5
 
     center-focused-column "never"
 
@@ -34,8 +34,8 @@ layout {
     default-column-width { proportion 1.0; }
 
     focus-ring {
-        width 3
-        active-color "#227dbd"
+        width 2
+        active-color "#cba6f7"
         urgent-color "#9b0000"
     }
 
@@ -47,8 +47,10 @@ layout {
         place-within-column
         length total-proportion=1.0
         gaps-between-tabs 5
-        active-color "#181818"
+        active-color "#181825"
+        inactive-color "#313244"
         width 5
+        corner-radius 3
     }
 }
 
@@ -90,10 +92,8 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
-    // Mod+D hotkey-overlay-title="Open the App Launcher: fsel" { spawn-sh "kitty --title=fsel -e fsel"; }
-    Mod+D hotkey-overlay-title="Open the App Launcher: rofi" { spawn "rofi" "-show" "drun"; }
-    Mod+A hotkey-overlay-title="Open the Window Picker: rofi" {spawn "rofi" "-show" "window"; }
-    Mod+Q hotkey-overlay-title="Open the Logout Menu: wlogout" { spawn "wlogout"; }
+    Mod+D hotkey-overlay-title="Open the App Launcher: rofi" { spawn "~/.config/rofi/bin/launcher"; }
+    Mod+Q hotkey-overlay-title="Open the Logout Menu: wlogout" { spawn "wlogout" "-b" "5" "--margin" "310"; }
     Mod+B hotkey-overlay-title="Open the Browser: zen" { spawn "zen-browser"; }
     Mod+Shift+B hotkey-overlay-title="Open the Bluetooth Mananger: bluetui" { spawn-sh "kitty -e bluetui"; }
     Mod+Shift+W hotkey-overlay-title="Open the Wifi Mananger: impala" { spawn-sh "kitty -e impala"; }
