@@ -1,14 +1,16 @@
-font=Sans 11
+font=JetBrainsMono Nerd Font Mono 11
 width=350
 padding=10
 margin=10
 border-size=2
 default-timeout=5000
 
-background-color=#231f20
-border-color=#1a1a1a
-text-color=#d9d8d8
+background-color=#1E1D2F
+border-color=#11111b
+border-radius=6
+text-color=#D9E0EE
 
 [urgency=high]
-border-color=#ee2e24
+border-color=#f38ba8
+
 ignore-timeout=1
