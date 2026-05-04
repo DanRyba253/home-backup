@@ -25,18 +25,15 @@ window {
 
 prompt {
     enabled:          true;
-    padding:          8px;
     background-color: @BG;
     text-color:       @IMG;
 }
 
 textbox-prompt-colon {
     expand:           false;
-    str:              "";
     border-radius:    100%;
     background-color: @SEL;
     text-color:       @FG;
-    padding:          0px 3px 0px 0px;
 }
 
 entry {
@@ -50,7 +47,7 @@ entry {
     border:            0px 0px 2px 0px;
     border-color:      @IBDR;
     border-radius:     6px;
-    padding:           8px;
+    padding:           0px 0px 4px 4px;
 }
 
 inputbar {
