@@ -78,7 +78,7 @@ prefer-no-csd
 screenshot-path null
 
 window-rule {
-    geometry-corner-radius 5
+    geometry-corner-radius 4
     clip-to-geometry true
     draw-border-with-background false
 }

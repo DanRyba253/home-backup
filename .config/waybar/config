@@ -83,7 +83,7 @@
 	},
 	"memory": {
 		"interval": 5,
-		"format": "Mem {}%"
+		"format": "Mem {:2}%"
 	},
 	"cpu": {
 		"interval": 5,
