@@ -37,7 +37,6 @@ textbox-prompt-colon {
     background-color: @SEL;
     text-color:       @FG;
     padding:          0px 3px 0px 0px;
-    font:             "Font Awesome 6   Free Solid 15";
 }
 
 entry {

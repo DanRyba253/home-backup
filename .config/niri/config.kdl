@@ -95,20 +95,20 @@ binds {
     Mod+D hotkey-overlay-title="Open the App Launcher: rofi" { spawn "~/.config/rofi/bin/launcher"; }
     Mod+Q hotkey-overlay-title="Open the Logout Menu: wlogout" { spawn "wlogout" "-b" "5" "--margin" "310"; }
     Mod+B hotkey-overlay-title="Open the Browser: zen" { spawn "zen-browser"; }
-    Mod+Shift+B hotkey-overlay-title="Open the Bluetooth Mananger: bluetui" { spawn-sh "kitty -e bluetui"; }
-    Mod+Shift+W hotkey-overlay-title="Open the Wifi Mananger: impala" { spawn-sh "kitty -e impala"; }
-    Mod+Shift+S hotkey-overlay-title="Open the Sound Mixer: wiremix" { spawn-sh "kitty -e wiremix --tab output"; }
-    Mod+H hotkey-overlay-title="Open the Clipboard Manager: clipse" { spawn-sh "kitty -e clipse"; }
+    Mod+Shift+B hotkey-overlay-title="Open the Bluetooth Mananger: bluetui" { spawn "kitty" "-e" "bluetui"; }
+    Mod+Shift+W hotkey-overlay-title="Open the Wifi Mananger: impala" { spawn "kitty" "-e" "impala"; }
+    Mod+Shift+S hotkey-overlay-title="Open the Sound Mixer: wiremix" { spawn "kitty" "-e" "wiremix"; }
+    Mod+H hotkey-overlay-title="Open the Clipboard Manager: clipse" { spawn "kitty" "-e" "clipse"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1+" "-l" "1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.1-"; }
+    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
 
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86AudioPlay        allow-when-locked=true { spawn "playerctl" "play-pause"; }
+    XF86AudioStop        allow-when-locked=true { spawn "playerctl" "stop"; }
+    XF86AudioPrev        allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn "playerctl" "next"; }
 
     XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
@@ -132,8 +132,8 @@ binds {
     Mod+Shift+Down { move-column-to-workspace-down; }
     Mod+Shift+Up   { move-column-to-workspace-up; }
 
-    Mod+TouchpadScrollDown { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+"; }
-    Mod+TouchpadScrollUp   { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02-"; }
+    Mod+TouchpadScrollDown { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02+"; }
+    Mod+TouchpadScrollUp   { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "0.02-"; }
 
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
