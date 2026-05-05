@@ -31,7 +31,7 @@ button:last-child{
     border-width:  2px 2px 2px 1px;
 }
 
-button:focus, button:active, button:hover {
+button:focus {
     /* 20% Overlay 2, 80% mantle */
     background-color: rgb(48, 50, 66);
     outline-style: none;
