@@ -25,7 +25,7 @@ window#waybar {
 #clock.3,
 #pulseaudio,
 #memory,
-#language,
+#custom-capslang,
 #cpu,
 #network,
 #tray {
@@ -58,7 +58,7 @@ window#waybar {
 #cpu {
 	color: #cba6f7;
 }
-#language {
+#custom-capslang {
 	color: #a6e3a1;
 }
 #network {
@@ -70,7 +70,7 @@ window#waybar {
 #memory,
 #cpu,
 #battery,
-#language,
+#custom-capslang,
 #network {
 	padding: 0 10px;
 }
