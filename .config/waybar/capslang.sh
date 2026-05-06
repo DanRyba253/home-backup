@@ -1,13 +1,14 @@
-#/bin/bash
+#!/bin/bash
+set -Eeuo pipefail
+
 CAPS_PIPE="/tmp/capslang_caps_pipe"
 LANG_PIPE="/tmp/capslang_lang_pipe"
 [[ -p $CAPS_PIPE ]] || mkfifo $CAPS_PIPE
 [[ -p $LANG_PIPE ]] || mkfifo $LANG_PIPE
 
 cleanup() {
-    rm -f "$CAPS_PIPE";
-    rm -f "$LANG_PIPE";
-    kill $(jobs -p) 2>/dev/null;
+    rm -f "$CAPS_PIPE" "$LANG_PIPE"
+    kill 0
 }
 trap cleanup EXIT
 
