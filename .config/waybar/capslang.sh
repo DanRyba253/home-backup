@@ -1,6 +1,8 @@
 #/bin/bash
-CAPS_PIPE=$(mktemp)
-LANG_PIPE=$(mktemp)
+CAPS_PIPE="/tmp/capslang_caps_pipe"
+LANG_PIPE="/tmp/capslang_lang_pipe"
+[[ -p $CAPS_PIPE ]] || mkfifo $CAPS_PIPE
+[[ -p $LANG_PIPE ]] || mkfifo $LANG_PIPE
 
 cleanup() {
     rm -f "$CAPS_PIPE";
