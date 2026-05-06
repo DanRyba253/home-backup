@@ -29,7 +29,7 @@
         "cpu",
         "custom/left-arrow-light",
         "custom/left-arrow-dark",
-        "battery",
+        "niri/language",
         "custom/left-arrow-light",
         "custom/left-arrow-dark",
         "network",
@@ -88,28 +88,18 @@
         "interval": 5,
         "format": "CPU {usage:2}%"
     },
-    "battery": {
-        "states": {
-            "good": 95,
-            "warning": 30,
-            "critical": 15
-        },
-        "format": "{icon}  {capacity}%",
-        "format-icons": [
-            "",
-            "",
-            "",
-            "",
-            ""
-        ]
+    "network": {
+        "format-wifi": "{essid} ({signalStrength}%) ",
+        "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
+        "format-linked": "{ifname} (No IP) ",
+        "format-disconnected": "Disconnected",
+        "on-click": "kitty -e impala"
     },
-        "network": {
-            "format-wifi": "{essid} ({signalStrength}%) ",
-            "format-ethernet": "{ifname}: {ipaddr}/{cidr} ",
-            "format-linked": "{ifname} (No IP) ",
-            "format-disconnected": "Disconnected",
-            "on-click": "kitty -e impala"
-        },
+    "niri/language": {
+        "format-en": "EN",
+        "format-ru": "RU",
+    },
+
     "tray": {
         "icon-size": 20
     }
