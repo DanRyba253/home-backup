@@ -379,3 +379,16 @@ vim.lsp.config('lua_ls', {
     },
 })
 vim.lsp.enable('lua_ls')
+
+--texlab
+vim.lsp.config('texlab', {
+    settings = {
+        texlab = {
+            forwardSearch = {
+                executable = "zathura",
+                args = {"--synctex-forward", "%l:1:%f", "%p"},
+            },
+        },
+    },
+})
+vim.lsp.enable("texlab")

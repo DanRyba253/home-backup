@@ -11,6 +11,7 @@ clang
 cmake
 dosfstools
 efibootmgr
+evtest
 feh
 fish
 flatpak
@@ -33,6 +34,8 @@ intel-ucode
 irssi
 iwd
 jdk17-openjdk
+jellyfin-server
+jellyfin-web
 kitty
 kvantum
 lazygit
@@ -57,6 +60,7 @@ ncdu
 neovim
 niri
 noto-fonts
+noto-fonts-cjk
 noto-fonts-emoji
 nvidia-prime
 nwg-look
@@ -70,6 +74,7 @@ pipewire-pulse
 pnpm
 polkit-gnome
 prismlauncher
+protontricks
 pyright
 qbittorrent
 quickshell
@@ -87,6 +92,9 @@ steam
 stress
 swaybg
 swayidle
+tesseract-data-eng
+texlive-binextra
+texlive-latexrecommended
 timeshift
 tk
 tree-sitter-cli
@@ -94,6 +102,7 @@ ttf-jetbrains-mono-nerd
 udiskie
 umu-launcher
 unarchiver
+vulkan-headers
 waybar
 wiremix
 wireplumber
@@ -107,12 +116,13 @@ xwayland-satellite
 yazi
 ydotool
 yt-dlp
+zathura
+zathura-pdf-mupdf
 zig
 zls
 zoxide
 AUR:
 amneziavpn-bin
-amneziawg-linux
 clipse
 execstack
 exercism-bin
@@ -120,12 +130,14 @@ hexchat
 jmtpfs
 kvkonqi
 lib32-nvidia-580xx-utils
+netbird-bin
 nvidia-580xx-dkms
 nvidia-580xx-settings
 nvidia-580xx-utils
 qt6ct-kde
 swaylock-effects
 tetrio-desktop
+texlab-bin
 ttf-times-new-roman
 ttf2woff
 wl-color-picker
