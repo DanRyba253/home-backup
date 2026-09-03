@@ -103,7 +103,7 @@ vim.pack.add({
 
 -- tree-sitter-manager
 require("tree-sitter-manager").setup({
-  ensure_installed = {"zig", "python", "regex", "bash"},
+    ensure_installed = {"zig", "python", "regex", "bash", "odin"},
 })
 
 -- buffer manager
@@ -388,7 +388,26 @@ vim.lsp.config('texlab', {
                 executable = "zathura",
                 args = {"--synctex-forward", "%l:1:%f", "%p"},
             },
+            build = {
+                executable = "tectonic",
+                onSave = true,
+                args = {
+                    "-X",
+                    "compile",
+                    "%f",
+                    "--synctex",
+                    "--keep-logs",
+                    "--keep-intermediates",
+                    "--outdir",
+                    "build",
+                },
+                pdfDirectory = "build",
+                auxDirectory = "build",
+            },
         },
     },
 })
 vim.lsp.enable("texlab")
+
+-- odin lsp
+vim.lsp.enable("ols")

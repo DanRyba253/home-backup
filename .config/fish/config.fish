@@ -28,12 +28,15 @@ end
 set -gx EDITOR nvim
 set -gx MANPAGER 'nvim +Man!'
 set -gx LIBVA_DRIVER_NAME nvidia
-set -gx __GLX_VENDOR_LIBRARY_NAME nvidia
+set -gx __NV_PRIME_RENDER_OFFLOAD 1
+set -gx __GLX_VENDOR_LIBRARY_NAME nvidia /usr/bin/zen-browser
 set -gx AQ_DRM_DEVICES /dev/dri/card1:/dev/dri/card0
 set -gx QT_QPA_PLATFORMTHEME qt6ct
 
 fish_add_path -a $HOME/.local/bin
 fish_add_path -a $HOME/.local/share/zvm/bin
+fish_add_path -a $HOME/.local/bin/odin
+fish_add_path -a $HOME/.local/bin/ols
 
 function umu
     begin
