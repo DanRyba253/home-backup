@@ -411,3 +411,18 @@ vim.lsp.enable("texlab")
 
 -- odin lsp
 vim.lsp.enable("ols")
+
+-- html, css lsp
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+
+vim.lsp.config("html", {
+    capabilities = capabilities,
+})
+vim.lsp.enable("html")
+
+vim.lsp.config("cssls", {
+    capabilities = capabilities,
+})
+vim.lsp.enable("cssls")
+vim.lsp.enable("ts_ls")
