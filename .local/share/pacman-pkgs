@@ -13,6 +13,7 @@ dosfstools
 efibootmgr
 evtest
 feh
+firefox
 fish
 flatpak
 fuse2
@@ -78,8 +79,10 @@ pipewire-jack
 pipewire-pulse
 pnpm
 polkit-gnome
+postgresql
 prismlauncher
 protontricks
+pv
 pyright
 qbittorrent
 quickshell
@@ -92,6 +95,7 @@ slurp
 smartmontools
 socat
 sof-firmware
+sqlitebrowser
 sshfs
 steam
 stress
@@ -103,9 +107,12 @@ timeshift
 tk
 tree-sitter-cli
 ttf-jetbrains-mono-nerd
+typescript-language-server
 udiskie
 umu-launcher
 unarchiver
+vscode-css-languageserver
+vscode-html-languageserver
 vulkan-headers
 waybar
 wf-recorder
@@ -123,6 +130,7 @@ ydotool
 yt-dlp
 zathura
 zathura-pdf-mupdf
+zbar
 zig
 zls
 zoxide
@@ -131,6 +139,7 @@ amneziavpn-bin
 clipse
 execstack
 exercism-bin
+heidisql-gtk2
 hexchat
 java8-openjfx-bin
 jmtpfs
