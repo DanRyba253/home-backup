@@ -45,4 +45,6 @@ function umu
     end
 end
 
+alias 'heidi' 'GTK2_RC_FILES=/usr/share/themes/Breeze/gtk-2.0/gtkrc GTK_DATA_PREFIX= heidisql'
+
 zoxide init --cmd cd fish | source
