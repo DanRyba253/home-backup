@@ -1,5 +1,6 @@
 export PATH=$HOME/.local/share/zvm/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 export ZSH="$HOME/.oh-my-zsh"
+zstyle ':omz:update' mode disabled
 ZSH_THEME="robbyrussell"
 DISABLE_MAGIC_FUNCTIONS="true"
 ZOXIDE_CMD_OVERRIDE="cd" 
@@ -16,9 +17,12 @@ export LIBVA_DRIVER_NAME='nvidia'
 export __NV_PRIME_RENDER_OFFLOAD=1
 export AQ_DRM_DEVICES='/dev/dri/card1:/dev/dri/card0'
 export QT_QPA_PLATFORMTHEME='qt6ct'
+export VISUAL=nvim
+autoload -Uz edit-command-line
+zle -N edit-command-line
+bindkey -M vicmd 'vv' edit-command-line
 if [[ -o interactive ]]; then
     bindkey -v
-
     if [[ $(tty) == /dev/tty1 ]]; then
         niri-session
     fi
@@ -48,3 +52,4 @@ y() {
     [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
     command rm -f -- "$tmp"
 }
+
