@@ -55,6 +55,17 @@ vim.diagnostic.config {
     virtual_text = false
 }
 
+--custom filetype for *.d2 files
+vim.filetype.add({
+    extension = {
+        d2 = function()
+            return "d2", function(bufnr)
+                vim.bo[bufnr].commentstring = "# %s"
+            end
+        end,
+    },
+})
+
 -- plugins
 vim.pack.add({
     -- neotree
@@ -81,7 +92,7 @@ vim.pack.add({
     "https://github.com/tpope/vim-abolish",
     -- comment
     "https://github.com/numtostr/comment.nvim",
-    -- indent bankline
+    -- indent blankline
     "https://github.com/lukas-reineke/indent-blankline.nvim",
     -- autopairs
     "https://github.com/windwp/nvim-autopairs",
@@ -99,10 +110,21 @@ vim.pack.add({
     "https://github.com/romus204/tree-sitter-manager.nvim",
     -- mini.align
     "https://github.com/nvim-mini/mini.align",
+    -- d2
+    "https://github.com/d2lang/d2-vim"
 })
 
 -- tree-sitter-manager
 require("tree-sitter-manager").setup({
+    languages = {
+        d2 = {
+            install_info = {
+                url = "https://github.com/ravsii/tree-sitter-d2",
+                revision = "main",
+                queries = "queries",
+            },
+        },
+    },
     ensure_installed = {"zig", "python", "regex", "bash", "odin"},
 })
 
@@ -275,19 +297,19 @@ require('noice').setup({
     messages = {
         view_search = "mini",
     },
-    routes = {
-        {
-            filter = {
-                error = false,
-                warning = false,
-                cmdline = false,
-                ["not"] = {
-                    event = "cmdline",
-                },
-            },
-            opts = { skip = true },
-        },
-    },
+    -- routes = {
+    --     {
+    --         filter = {
+    --             error = false,
+    --             warning = false,
+    --             cmdline = false,
+    --             ["not"] = {
+    --                 event = "cmdline",
+    --             },
+    --         },
+    --         opts = { skip = true },
+    --     },
+    -- },
 })
 
 -- indent bankline
@@ -379,35 +401,6 @@ vim.lsp.config('lua_ls', {
     },
 })
 vim.lsp.enable('lua_ls')
-
---texlab
-vim.lsp.config('texlab', {
-    settings = {
-        texlab = {
-            forwardSearch = {
-                executable = "zathura",
-                args = {"--synctex-forward", "%l:1:%f", "%p"},
-            },
-            build = {
-                executable = "tectonic",
-                onSave = true,
-                args = {
-                    "-X",
-                    "compile",
-                    "%f",
-                    "--synctex",
-                    "--keep-logs",
-                    "--keep-intermediates",
-                    "--outdir",
-                    "build",
-                },
-                pdfDirectory = "build",
-                auxDirectory = "build",
-            },
-        },
-    },
-})
-vim.lsp.enable("texlab")
 
 -- odin lsp
 vim.lsp.enable("ols")

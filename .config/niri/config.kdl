@@ -89,7 +89,7 @@ binds {
     Mod+T hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
     Mod+D hotkey-overlay-title="Open the App Launcher: rofi" { spawn "~/.config/rofi/bin/launcher"; }
     Mod+Q hotkey-overlay-title="Open the Logout Menu: wlogout" { spawn "wlogout" "-b" "5" "--margin" "310"; }
-    Mod+B hotkey-overlay-title="Open the Browser: zen" { spawn "gtk-launch" "zen.desktop"; }
+    Mod+B hotkey-overlay-title="Open the Browser: librewolf" { spawn "gtk-launch" "librewolf.desktop"; }
     Mod+Shift+B hotkey-overlay-title="Open the Bluetooth Mananger: bluetui" { spawn "kitty" "-e" "bluetui"; }
     Mod+Shift+W hotkey-overlay-title="Open the Wifi Mananger: impala" { spawn "kitty" "-e" "impala"; }
     Mod+Shift+S hotkey-overlay-title="Open the Sound Mixer: wiremix" { spawn "kitty" "-e" "wiremix"; }

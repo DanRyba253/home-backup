@@ -1,4 +1,4 @@
-#! /bin/fish
+#! /bin/bash
 echo "Pacman:"
 pacman -Qnqe
 echo "AUR:"

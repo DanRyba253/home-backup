@@ -1,0 +1,50 @@
+export PATH=$HOME/.local/share/zvm/bin:$HOME/.local/bin:/usr/local/bin:$PATH
+export ZSH="$HOME/.oh-my-zsh"
+ZSH_THEME="robbyrussell"
+DISABLE_MAGIC_FUNCTIONS="true"
+ZOXIDE_CMD_OVERRIDE="cd" 
+plugins=(git zoxide zsh-autosuggestions)
+source $ZSH/oh-my-zsh.sh
+export LANG=en_US.UTF-8
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
+export PAGER='nvim +Man!'
+export LIBVA_DRIVER_NAME='nvidia'
+export __NV_PRIME_RENDER_OFFLOAD=1
+export AQ_DRM_DEVICES='/dev/dri/card1:/dev/dri/card0'
+export QT_QPA_PLATFORMTHEME='qt6ct'
+if [[ -o interactive ]]; then
+    bindkey -v
+
+    if [[ $(tty) == /dev/tty1 ]]; then
+        niri-session
+    fi
+fi
+alias trash='gio trash'
+alias trash-empty='gio trash --empty'
+alias trash-list='gio trash --list'
+alias pkgs-diff='diff .local/share/pacman-pkgs <(pkgs)'
+alias pkgs-sync='pkgs > .local/share/pacman-pkgs'
+trash-restore() {
+    local i
+    for (( i = 1; i <= $#; i++ )); do
+        argv[i]="trash:///${argv[i]}"
+    done
+    gio trash --restore "${argv[@]}"
+}
+umu() {
+    PROTONPATH=GE-Proton umu-run "$@"
+}
+heidi() {
+    GTK2_RC_FILES=/usr/share/themes/Breeze/gtk-2.0/gtkrc GTK_DATA_PREFIX= heidisql "$@"
+}
+y() {
+    local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+    command yazi "$@" --cwd-file="$tmp"
+    IFS= read -r -d '' cwd < "$tmp"
+    [ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+    command rm -f -- "$tmp"
+}
