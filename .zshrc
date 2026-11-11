@@ -1,10 +1,28 @@
 export PATH=$HOME/.local/share/zvm/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 export ZSH="$HOME/.oh-my-zsh"
 zstyle ':omz:update' mode disabled
-ZSH_THEME="robbyrussell"
+ZSH_THEME=""
 DISABLE_MAGIC_FUNCTIONS="true"
-ZOXIDE_CMD_OVERRIDE="cd" 
-plugins=(zoxide zsh-autosuggestions)
+ZOXIDE_CMD_OVERRIDE="cd"
+plugins=(zoxide zsh-autosuggestions starship zsh-syntax-highlighting)
+typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[path]='fg=cyan,underline'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#cba6f7'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=white'
+ZSH_HIGHLIGHT_STYLES[suffix-alias]='fg=white'
+ZSH_HIGHLIGHT_STYLES[global-alias]='fg=white'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=white'
+ZSH_HIGHLIGHT_STYLES[function]='fg=white'
+ZSH_HIGHLIGHT_STYLES[command]='fg=white'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=white'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[arithmetic-expansion]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[arg0]='fg=white'
 source $ZSH/oh-my-zsh.sh
 export LANG=en_US.UTF-8
 if [[ -n $SSH_CONNECTION ]]; then
