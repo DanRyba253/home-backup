@@ -4,7 +4,7 @@ zstyle ':omz:update' mode disabled
 ZSH_THEME="robbyrussell"
 DISABLE_MAGIC_FUNCTIONS="true"
 ZOXIDE_CMD_OVERRIDE="cd" 
-plugins=(git zoxide zsh-autosuggestions)
+plugins=(zoxide zsh-autosuggestions)
 source $ZSH/oh-my-zsh.sh
 export LANG=en_US.UTF-8
 if [[ -n $SSH_CONNECTION ]]; then
