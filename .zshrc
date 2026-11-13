@@ -4,7 +4,8 @@ zstyle ':omz:update' mode disabled
 ZSH_THEME=""
 DISABLE_MAGIC_FUNCTIONS="true"
 ZOXIDE_CMD_OVERRIDE="cd"
-plugins=(zoxide zsh-autosuggestions starship zsh-syntax-highlighting)
+ZSH_SYSTEM_CLIPBOARD_METHOD='wlc'
+plugins=(zoxide zsh-autosuggestions starship zsh-syntax-highlighting zsh-system-clipboard)
 typeset -A ZSH_HIGHLIGHT_STYLES
 ZSH_HIGHLIGHT_STYLES[path]='fg=cyan,underline'
 ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#cba6f7'
@@ -26,9 +27,9 @@ ZSH_HIGHLIGHT_STYLES[arg0]='fg=white'
 source $ZSH/oh-my-zsh.sh
 export LANG=en_US.UTF-8
 if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
+    export EDITOR='vim'
 else
-  export EDITOR='nvim'
+    export EDITOR='nvim'
 fi
 export PAGER='nvim +Man!'
 export LIBVA_DRIVER_NAME='nvidia'
@@ -39,11 +40,9 @@ export VISUAL=nvim
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey -M vicmd 'vv' edit-command-line
-if [[ -o interactive ]]; then
-    bindkey -v
-    if [[ $(tty) == /dev/tty1 ]]; then
-        niri-session
-    fi
+bindkey -v
+if [[ $(tty) == /dev/tty1 ]]; then
+    niri-session
 fi
 alias trash='gio trash'
 alias trash-empty='gio trash --empty'
