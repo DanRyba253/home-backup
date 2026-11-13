@@ -50,6 +50,7 @@ alias trash-empty='gio trash --empty'
 alias trash-list='gio trash --list'
 alias pkgs-diff='diff .local/share/pacman-pkgs <(pkgs)'
 alias pkgs-sync='pkgs > .local/share/pacman-pkgs'
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*' 'l:|=* r:|=* m:{a-zA-Z}={A-Za-z}'
 trash-restore() {
     local i
     for (( i = 1; i <= $#; i++ )); do
