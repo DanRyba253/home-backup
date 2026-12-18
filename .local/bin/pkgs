@@ -1,6 +1,0 @@
-#! /bin/bash
-echo "Pacman:"
-pacman -Qnqe
-echo "AUR:"
-pacman -Qmqe
-

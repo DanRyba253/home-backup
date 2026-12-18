@@ -42,6 +42,9 @@ vim.api.nvim_create_autocmd('TextYankPost', {
 vim.keymap.set({ 'n', 'v' }, 'd', '"_d')
 vim.keymap.set({ 'n', 'v' }, 'c', '"_c')
 
+-- delete previously yanked region
+vim.keymap.set('n', 'dy', '`[v`]d')
+
 -- lsp remaps
 vim.keymap.set('n', '<leader>lr', vim.lsp.buf.rename)
 vim.keymap.set('n', '<leader>ll', vim.lsp.codelens.run)
@@ -105,7 +108,7 @@ vim.pack.add({
     -- noice
     "https://github.com/folke/noice.nvim",
     -- nvim-recorder
-    "https://github.com/DanRyba253/nvim-recorder",
+    "https://https://github.com/chrisgrieser/nvim-recorder",
     -- tree-sitter-manager
     "https://github.com/romus204/tree-sitter-manager.nvim",
     -- mini.align
